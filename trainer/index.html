@@ -1,0 +1,691 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#ffffff">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="DSI Trainer">
+<title>DSI Trainer</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-512.png">
+<style>
+@font-face{font-family:'Omnes';src:url('../fonts/omnes-350.ttf') format('truetype');font-weight:350;font-style:normal}
+@font-face{font-family:'Omnes';src:url('../fonts/omnes-400.ttf') format('truetype');font-weight:400;font-style:normal}
+@font-face{font-family:'Omnes';src:url('../fonts/omnes-500.ttf') format('truetype');font-weight:500;font-style:normal}
+@font-face{font-family:'Omnes';src:url('../fonts/omnes-600.ttf') format('truetype');font-weight:600;font-style:normal}
+@font-face{font-family:'Omnes';src:url('../fonts/omnes-700.ttf') format('truetype');font-weight:700;font-style:normal}
+:root{--teal:#4BA5A5;--fill:#2A7C7C;--dark:#1E5C5C;--tint:#EAF5F5;--gray:#f5f5f3;--muted:#6b6b6b;--line:rgba(0,0,0,.14);--hair:rgba(0,0,0,.08);--outline:#8a8a86;--ink:#1a1a1a;--green-bg:#E1F5EE;--green:#0F6E56;--amber-bg:#FAEEDA;--amber:#854F0B}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:#fff;color:var(--ink);font-family:'Omnes',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;font-weight:500;-webkit-tap-highlight-color:transparent;-webkit-text-size-adjust:100%}
+body{display:flex;justify-content:center}
+#app{position:relative;width:100%;max-width:520px;height:100vh;height:100dvh;display:flex;flex-direction:column;overflow:hidden;background:#fff}
+button{font-family:inherit;cursor:pointer;-webkit-appearance:none;appearance:none;color:inherit}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--dark);outline-offset:2px}
+input{font-family:inherit}
+input::placeholder{color:var(--muted);font-weight:600}
+h1,h2,p{margin:0}
+a{color:var(--dark);font-weight:700}
+
+.hdr{flex:none;position:relative;display:flex;align-items:center;min-height:56px;padding:env(safe-area-inset-top) 16px 0}
+.brand{display:flex;align-items:center;gap:8px;height:56px}
+.brand b{font-size:24px;font-weight:700;color:var(--dark);letter-spacing:.02em}
+.brand span{font-size:19px;font-weight:700}
+.back{height:56px;display:inline-flex;align-items:center;gap:4px;margin-left:-8px;padding:0 12px 0 8px;background:none;border:0;color:var(--dark);font-size:18px;font-weight:700}
+.chip{position:absolute;right:16px;top:calc(12px + env(safe-area-inset-top));display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 12px;border-radius:16px;font-size:14px;font-weight:700}
+.chip.on{background:var(--green-bg);color:var(--green)}
+.chip.off{background:var(--amber-bg);color:var(--amber)}
+
+.scroll{flex:1;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:0 16px 16px}
+h1{font-size:28px;line-height:1.15;font-weight:700;margin:2px 0 10px}
+.label{margin:0 0 8px;font-size:13px;line-height:1.3;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.banner{display:flex;align-items:center;gap:10px;margin:0 0 12px;padding:10px 14px;border-radius:14px;font-size:16px;line-height:1.3;font-weight:700}
+.banner svg{flex:none}
+.banner.ok{background:var(--green-bg);color:var(--green)}
+.banner.wait{background:var(--amber-bg);color:var(--amber);font-size:14px}
+.prev{margin:-4px 0 12px;font-size:14px;line-height:1.3;font-weight:600;color:var(--muted)}
+.none{margin:0 0 16px;padding:14px 16px;border-radius:16px;background:var(--gray);font-size:16px;line-height:1.3;font-weight:600;color:var(--muted)}
+.card{margin:0 0 16px;padding:14px 16px;border:2px solid var(--teal);border-radius:18px;background:#fff}
+.card.waiting{border-color:#D2B260}
+.rowwrap{display:flex;align-items:center;flex-wrap:wrap;gap:6px 10px}
+.card h2{font-size:22px;line-height:1.2;font-weight:700}
+.tag{flex:none;padding:4px 10px;border-radius:12px;background:var(--tint);color:var(--dark);font-size:13px;font-weight:700}
+.sub{margin:6px 0 12px;font-size:16px;line-height:1.3;font-weight:600;color:var(--muted)}
+.btn-fill{width:100%;min-height:56px;border:0;border-radius:14px;background:var(--fill);color:#fff;font-size:19px;font-weight:700}
+.wline{display:flex;align-items:center;gap:8px;margin:8px 0 2px;color:var(--amber);font-size:17px;line-height:1.3;font-weight:700}
+.wnote{margin:0;font-size:15px;line-height:1.3;font-weight:600;color:var(--muted)}
+.stack{display:flex;flex-direction:column;gap:8px;margin:0 0 16px}
+.tile{width:100%;display:flex;align-items:center;gap:12px;padding:8px 14px;border:1.5px solid var(--line);border-radius:16px;background:#fff;text-align:left}
+.tile.plain{border:0;background:var(--gray)}
+.tile.waiting{border:2px solid #D2B260}
+.datebox{flex:none;width:52px;height:52px;border-radius:12px;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.db-amber{background:var(--amber-bg);color:var(--amber)}
+.db-plain{background:#fff;color:var(--ink)}
+.db-plain .dw{color:var(--muted)}
+.db-sat{background:var(--tint);color:var(--dark)}
+.dw{font-size:12px;font-weight:700;letter-spacing:.06em}
+.dn{font-size:22px;font-weight:700;line-height:1.1}
+.tcol{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
+.tname{font-size:16px;font-weight:700;line-height:1.2}
+.tneed{font-size:14px;font-weight:700;line-height:1.2;color:var(--amber)}
+.tsub{font-size:14px;font-weight:600;line-height:1.2;color:var(--muted)}
+
+.att{flex:1;min-height:0;display:flex;flex-direction:column}
+.att-head{flex:none;padding:0 16px 8px}
+.eyebrow{font-size:13px;line-height:1.3;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--dark)}
+.att-head h1{margin:2px 0 0;font-size:27px}
+.att-head p{margin:3px 0 0;font-size:16px;line-height:1.3;font-weight:600;color:var(--muted)}
+.strip{flex:none;margin:0 16px 8px;padding:8px 12px;border-radius:12px;background:var(--amber-bg);color:var(--amber);font-size:14px;font-weight:700}
+.counter{flex:none;padding:4px 16px 0}
+.cnt{display:flex;align-items:baseline;gap:8px}
+.cnt .n{font-size:40px;line-height:1;font-weight:700;color:var(--dark)}
+.cnt .w{font-size:18px;font-weight:700;color:var(--dark)}
+.cnt .r{margin-left:auto;font-size:16px;font-weight:700;color:var(--muted)}
+.bar{height:10px;margin-top:10px;border-radius:5px;background:#e4e4e0;overflow:hidden}
+.bar i{display:block;height:10px;background:var(--teal)}
+.acts{flex:none;display:flex;gap:8px;padding:12px 16px 10px}
+.acts .all{flex:1;min-height:44px;border:1.5px solid var(--fill);border-radius:12px;background:#fff;color:var(--dark);font-size:16px;font-weight:700}
+.acts .clr{min-height:44px;padding:0 22px;border:1.5px solid var(--outline);border-radius:12px;background:#fff;color:var(--ink);font-size:16px;font-weight:600}
+.list{flex:1;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;border-top:1px solid rgba(0,0,0,.1)}
+.addwrap{padding:10px 16px}
+.addbtn{width:100%;min-height:56px;display:flex;align-items:center;justify-content:center;gap:8px;border:2px dashed var(--teal);border-radius:14px;background:#fff;color:var(--dark);font-size:17px;font-weight:700}
+.addbox{margin:10px 16px;padding:14px;border:2px solid var(--teal);border-radius:16px;background:#fff}
+.addbox label{display:block;margin:0 0 6px;font-size:15px;line-height:1.3;font-weight:700}
+.addbox input{width:100%;height:52px;padding:0 14px;border:2px solid var(--outline);border-radius:12px;background:#fff;color:var(--ink);font-size:18px;font-weight:600}
+.addrow{display:flex;gap:8px;margin:12px 0 0}
+.addrow .go{flex:1;min-height:52px;border:0;border-radius:12px;font-size:17px;font-weight:700;background:var(--fill);color:#fff}
+.addrow .go:disabled{background:#e4e4e0;color:#5f5f5b;cursor:default}
+.addrow .no{min-height:52px;padding:0 20px;border:1.5px solid var(--outline);border-radius:12px;background:#fff;color:var(--ink);font-size:17px;font-weight:600}
+.row{width:100%;min-height:60px;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:0 16px;border:0;border-bottom:1px solid var(--hair);background:#fff;text-align:left;color:var(--ink);font-size:18px;font-weight:600}
+.row.here{background:var(--tint);font-weight:700}
+.pill-here{flex:none;display:inline-flex;align-items:center;gap:6px;height:40px;padding:0 16px;border-radius:20px;background:var(--fill);color:#fff;font-size:16px;font-weight:700}
+.pill-tap{flex:none;display:inline-flex;align-items:center;height:40px;padding:0 16px;border:1.5px solid var(--fill);border-radius:20px;background:#fff;color:var(--dark);font-size:16px;font-weight:700}
+.newrow{cursor:default;padding-right:6px}
+.newrow .nm{min-width:0;display:flex;align-items:center;flex-wrap:wrap;gap:4px 8px}
+.newtag{flex:none;padding:2px 8px;border-radius:10px;background:#fff;color:var(--dark);font-size:13px;font-weight:700;letter-spacing:.04em;text-transform:uppercase}
+.newrow .rt{flex:none;display:flex;align-items:center;gap:2px}
+.x{width:44px;height:44px;display:flex;align-items:center;justify-content:center;border:0;border-radius:22px;background:none;color:var(--muted)}
+.sendbar{flex:none;padding:12px 16px calc(22px + env(safe-area-inset-bottom));border-top:1px solid rgba(0,0,0,.1);background:#fff}
+
+.tabs{flex:none;display:flex;border-top:1px solid var(--line);background:#fff;padding-bottom:env(safe-area-inset-bottom)}
+.tab{flex:1;height:64px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:6px 0 8px;border:0;background:#fff;color:var(--muted);box-shadow:inset 0 3px 0 0 transparent;font-size:14px;line-height:1.2;font-weight:600}
+.tab[aria-current=page]{background:var(--tint);color:var(--dark);box-shadow:inset 0 3px 0 0 var(--fill);font-weight:700}
+
+.ov{position:absolute;inset:0;z-index:10;background:rgba(26,26,26,.5);display:flex;flex-direction:column;justify-content:flex-end}
+.sheet{padding:12px 20px calc(28px + env(safe-area-inset-bottom));border-radius:24px 24px 0 0;background:#fff;max-height:94%;overflow-y:auto}
+.grab{width:44px;height:5px;margin:0 auto 16px;border-radius:3px;background:#d4d4cf}
+.sheet h2{font-size:25px;line-height:1.2;font-weight:700;margin:0 0 4px}
+.sheet .sub2{margin:0 0 16px;font-size:16px;line-height:1.3;font-weight:600;color:var(--muted)}
+.tiles{display:flex;gap:10px;margin:0 0 14px}
+.t1,.t2{flex:1;padding:12px 14px;border-radius:14px}
+.t1{background:var(--tint);color:var(--dark)}
+.t2{background:var(--gray)}
+.t1 .big,.t2 .big{font-size:34px;line-height:1.05;font-weight:700}
+.t1 div+div,.t2 div+div{font-size:16px;font-weight:700}
+.t2 div+div{color:var(--muted)}
+.sheet .newline{margin:0 0 10px;font-size:16px;line-height:1.4;font-weight:700}
+.sheet .note{margin:0 0 18px;font-size:16px;line-height:1.4;font-weight:600;color:var(--muted)}
+.sheet .go{width:100%;min-height:58px;margin:0 0 10px;border:0;border-radius:14px;background:var(--fill);color:#fff;font-size:19px;font-weight:700}
+.sheet .keep{width:100%;min-height:52px;border:1.5px solid var(--outline);border-radius:14px;background:#fff;color:var(--ink);font-size:17px;font-weight:600}
+
+.wlist{display:flex;flex-direction:column;gap:8px}
+.wcard{width:100%;display:flex;align-items:center;gap:12px;padding:12px 14px;border:1.5px solid var(--line);border-radius:16px;background:#fff;text-align:left}
+.wcard .c{flex:1;min-width:0;display:flex;flex-direction:column;gap:6px}
+.wcard .t{font-size:17px;line-height:1.25;font-weight:700}
+.wcard .m{display:flex;align-items:center;gap:8px}
+.wcard .m .tag{padding:3px 10px}
+.wcard .sum{font-size:14px;line-height:1.35;font-weight:600;color:var(--muted);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.lead{margin:0 0 12px;font-size:16px;line-height:1.3;font-weight:600;color:var(--muted)}
+.wk h1{font-size:27px;margin:0 0 8px}
+.wk .meta{display:flex;align-items:center;flex-wrap:wrap;gap:6px 10px;margin:0 0 8px}
+.wk .lede{margin:0 0 14px;font-size:17px;line-height:1.4;font-weight:500}
+.wk .p{margin:0 0 14px;font-size:16px;line-height:1.4;font-weight:500}
+.wk .p.after{margin:-6px 0 14px}
+.wk .label{margin:16px 0 6px}
+.wk .tipbox{margin:16px 0 0}
+.wk .tipbox .label{margin:0 0 6px}
+.wk .tipbox p+p{margin-top:10px}
+.bul{margin:0 0 14px;padding:0;list-style:none;border-top:1px solid var(--hair)}
+.bul li{position:relative;padding:9px 0 9px 22px;border-bottom:1px solid var(--hair);font-size:16px;line-height:1.35;font-weight:500}
+.bul li:before{content:'';position:absolute;left:5px;top:16px;width:8px;height:8px;border-radius:4px;background:var(--teal)}
+.bul li b,.step .s b,.rd b,.tipbox p b{font-weight:700;color:var(--dark)}
+.rows{margin:0 0 14px;border-top:1px solid var(--hair)}
+.rw{padding:10px 0;border-bottom:1px solid var(--hair)}
+.rt{font-size:17px;line-height:1.25;font-weight:700}
+.rd{margin-top:3px;font-size:16px;line-height:1.35;font-weight:500;color:#2d2d2b}
+.rn{margin-top:4px;font-size:14px;line-height:1.3;font-weight:600;color:var(--muted)}
+.steps{margin:0 0 14px;border-top:1px solid var(--hair)}
+.step{display:flex;align-items:flex-start;gap:12px;min-height:46px;padding:9px 0;border-bottom:1px solid var(--hair)}
+.step .s{flex:1;min-width:0}
+.step .amt{flex:none;max-width:42%;padding-left:6px;text-align:right;font-size:16px;line-height:1.3;font-weight:700;color:var(--dark)}
+.ver{margin:6px 0 0;text-align:center;font-size:12px;font-weight:600;color:var(--muted)}
+.step .n{flex:none;width:30px;height:30px;border-radius:15px;background:var(--tint);color:var(--dark);display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:700}
+.step .s{font-size:16px;line-height:1.35;font-weight:500}
+.step.short .s{font-size:17px;line-height:1.3;font-weight:700}
+.tipbox{padding:12px 14px;border-radius:14px;background:var(--gray)}
+.tipbox .label{color:var(--dark)}
+.tipbox p{margin:0;font-size:16px;line-height:1.4;font-weight:500}
+.empty{padding:16px;border-radius:16px;background:var(--gray);font-size:16px;line-height:1.4;font-weight:600;color:var(--muted)}
+.msg{font-size:17px;line-height:1.4;font-weight:600;margin:0 0 14px}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<noscript>This app needs JavaScript turned on.</noscript>
+<script>
+(function(){
+'use strict';
+
+var PAST_DAYS = 7;        // "Needs attendance" looks back this many days
+var UPCOMING_DAYS = 28;   // "Coming up" looks ahead this many days
+var app = document.getElementById('app');
+var qs = new URLSearchParams(location.search);
+var previewId = qs.get('preview');
+var LAST_KEY = 'dsi_trainer_last_preview';   // lets an icon on the home screen reopen the last preview
+if (!previewId) { try { previewId = localStorage.getItem(LAST_KEY) || null; } catch (e) {} }
+var forceOffline = qs.get('offline') === '1';   // shows (and lets us test) the no-signal screens
+
+/* ───────── small helpers ───────── */
+function esc(s){ return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+function pad(n){ return (n < 10 ? '0' : '') + n; }
+function localDS(d){ return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()); }
+function today(){ return localDS(new Date()); }
+function parseDS(ds){ var p = ds.split('-'); return new Date(+p[0], +p[1] - 1, +p[2], 12, 0, 0); }
+function addDays(ds, n){ var d = parseDS(ds); d.setDate(d.getDate() + n); return localDS(d); }
+function longDate(ds){ return parseDS(ds).toLocaleDateString('en-US', {weekday:'long', month:'long', day:'numeric'}); }
+function ordinalSat(ds){ var d = parseDS(ds); if (d.getDay() !== 6) return ''; return ['', '1st', '2nd', '3rd', '4th', '5th'][Math.ceil(d.getDate() / 7)] + ' Saturday'; }
+function plural(n, one, many){ return n + ' ' + (n === 1 ? one : many); }
+function uid(){ return 'sub_' + Date.now().toString(36) + Math.random().toString(36).slice(2, 8); }
+function norm(s){ return String(s || '').replace(/\s+/g, ' ').trim(); }
+
+var ICON = {
+  check: '<path d="M5 12.5l4.5 4.5L19 7.5"/>',
+  back: '<path d="M15 5l-7 7 7 7"/>',
+  chev: '<path d="M9 5l7 7-7 7"/>',
+  plus: '<path d="M12 5v14M5 12h14"/>',
+  x: '<path d="M6 6l12 12M18 6L6 18"/>',
+  off: '<path d="M3 3l18 18"/><path d="M8.5 16.2a5 5 0 017 0"/><path d="M5 12.6a10 10 0 014.2-2.5"/><path d="M12 20h.01"/>',
+  clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+  att: '<rect x="5" y="4.5" width="14" height="17" rx="2.5"/><path d="M9 4.5h6V7H9z"/><path d="M9 14l2.2 2.2L15.5 12"/>',
+  gym: '<path d="M6 7v10M18 7v10M3 10v4M21 10v4M6 12h12"/>'
+};
+function ico(name, size, stroke, color){
+  return '<svg width="' + size + '" height="' + size + '" viewBox="0 0 24 24" fill="none" stroke="' + (color || 'currentColor') + '" stroke-width="' + (stroke || 2.6) + '" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + ICON[name] + '</svg>';
+}
+
+/* ───────── where the data comes from (preview = same device as the attendance app) ───────── */
+var SNAP_KEY = 'dsi_trainer_preview_snapshot_';
+var INBOX_KEY = 'dsi_trainer_preview_outbox';
+var Transport = previewId ? {
+  preview: true,
+  storeKey: 'dsi_trainer_v1_preview_' + previewId,
+  loadSnapshot: function(){
+    try { var r = localStorage.getItem(SNAP_KEY + previewId); return r ? JSON.parse(r) : null; } catch (e) { return null; }
+  },
+  loadLibrary: function(){
+    // The workouts live in one small file next to this page. Later this can come from the server instead.
+    if (forceOffline) return Promise.reject(new Error('offline'));
+    return fetch('workouts.json', {cache: 'no-cache'}).then(function(r){
+      if (!r.ok) throw new Error('http ' + r.status);
+      return r.json();
+    });
+  },
+  submit: function(sub){
+    return new Promise(function(resolve, reject){
+      if (forceOffline) { reject(new Error('offline')); return; }
+      try {
+        var box = JSON.parse(localStorage.getItem(INBOX_KEY) || '[]');
+        if (!Array.isArray(box)) box = [];
+        if (!box.some(function(x){ return x && x.id === sub.id; })) box.push(sub);
+        localStorage.setItem(INBOX_KEY, JSON.stringify(box));
+        resolve();
+      } catch (e) { reject(e); }
+    });
+  }
+} : null;
+
+/* ───────── state ───────── */
+var snap = null;                                  // what the attendance app says this trainer may see
+var data = {drafts: {}, outbox: [], sent: {}};    // saved on this device: taps in progress, waiting to send, already sent
+var TRAINER_VERSION = '1.1.0';
+var LIB_KEY = 'dsi_trainer_library_v1';   // the last workout list that loaded, kept for use with no signal
+var lib = null;                           // the workout list, or null if it has never loaded on this phone
+function cleanLibrary(doc){
+  var list = doc && Array.isArray(doc.workouts) ? doc.workouts : [];
+  var out = [], used = Object.create(null);
+  list.forEach(function(w, i){
+    if (!w || typeof w !== 'object' || typeof w.title !== 'string' || !w.title.trim()) return;
+    var c = {}; for (var k in w) c[k] = w[k];
+    var id = (typeof w.id === 'string' && w.id) ? w.id : 'w' + (i + 1), root = id, n = 2;
+    while (used[id]) id = root + '-' + (n++);      // two workouts must never share an id
+    used[id] = true;
+    c.id = id;
+    out.push(c);
+  });
+  return out;
+}
+function loadLibraryCache(){
+  try { var r = JSON.parse(localStorage.getItem(LIB_KEY) || 'null'); if (r && Array.isArray(r.workouts)) lib = cleanLibrary(r); } catch (e) {}
+}
+function fetchLibrary(){
+  if (!Transport || !Transport.loadLibrary) return;
+  Transport.loadLibrary().then(function(doc){
+    var list = cleanLibrary(doc);
+    if (!doc || !Array.isArray(doc.workouts)) return;                  // not a workout file: keep what we have
+    lib = list;
+    try { localStorage.setItem(LIB_KEY, JSON.stringify({workouts: list, at: new Date().toISOString()})); } catch (e) {}
+    if (ui.screen === 'workouts' || ui.screen === 'workout') render();
+  }, function(){});
+}
+var ui = {screen: 'home', tab: 'att', key: null, adding: false, draft: '', focusNew: false, confirm: false, wid: null, banner: null, depth: 0, drawn: ''};
+
+function load(){
+  try {
+    var r = JSON.parse(localStorage.getItem(Transport.storeKey) || 'null');
+    if (r && typeof r === 'object') {
+      data.drafts = (r.drafts && typeof r.drafts === 'object') ? r.drafts : {};
+      data.outbox = Array.isArray(r.outbox) ? r.outbox : [];
+      data.sent = (r.sent && typeof r.sent === 'object') ? r.sent : {};
+    }
+  } catch (e) {}
+  var cutoff = addDays(today(), -60);
+  Object.keys(data.drafts).forEach(function(k){ if ((k.split('|')[1] || '') < cutoff) delete data.drafts[k]; });
+  Object.keys(data.sent).forEach(function(k){ if ((k.split('|')[1] || '') < cutoff && !data.sent[k].pending) delete data.sent[k]; });
+}
+function save(){ try { localStorage.setItem(Transport.storeKey, JSON.stringify(data)); } catch (e) {} }
+function loadSnap(){
+  var s = Transport ? Transport.loadSnapshot() : null;
+  snap = (s && s.v === 1 && Array.isArray(s.sessions) && s.trainer) ? s : null;
+}
+function isOnline(){ return !forceOffline && navigator.onLine !== false; }
+
+function occurrences(){
+  var out = [];
+  if (!snap) return out;
+  snap.sessions.forEach(function(s){
+    (s.occurrences || []).forEach(function(o){
+      out.push({sk: s.sk, name: s.name, ds: o.ds, names: Array.isArray(o.names) ? o.names : [], key: s.sk + '|' + o.ds});
+    });
+  });
+  out.sort(function(a, b){ return a.ds < b.ds ? -1 : a.ds > b.ds ? 1 : (a.name < b.name ? -1 : a.name > b.name ? 1 : 0); });
+  return out;
+}
+function findOcc(key){ var all = occurrences(); for (var i = 0; i < all.length; i++) if (all[i].key === key) return all[i]; return null; }
+function groups(){
+  var t = today(), g = {today: [], past: [], coming: []};
+  occurrences().forEach(function(o){
+    var st = data.sent[o.key];
+    if (st && !st.pending) return;                      // already sent: it goes away
+    if (o.ds === t) g.today.push(o);
+    else if (o.ds < t && o.ds >= addDays(t, -PAST_DAYS)) g.past.push(o);
+    else if (o.ds > t && o.ds <= addDays(t, UPCOMING_DAYS)) g.coming.push(o);
+  });
+  return g;
+}
+function draftFor(key){ if (!data.drafts[key]) data.drafts[key] = {present: {}, added: []}; return data.drafts[key]; }
+function pendingCount(){ return data.outbox.length; }
+
+/* ───────── screens ───────── */
+function headerHTML(kind){
+  var h = '<div class="hdr">';
+  if (kind === 'attendance') h += '<button type="button" class="back" data-act="back">' + ico('back', 22) + 'Sessions</button>';
+  else if (kind === 'workout') h += '<button type="button" class="back" data-act="back">' + ico('back', 22) + 'Workouts</button>';
+  else h += '<div class="brand"><b>DSI</b><span>Attendance</span></div>';
+  if (isOnline()) h += '<span class="chip on">' + ico('check', 14, 3.2) + 'Synced</span>';
+  else h += '<span class="chip off">' + ico('off', 16) + (pendingCount() ? 'Offline · ' + pendingCount() + ' waiting' : 'Offline') + '</span>';
+  return h + '</div>';
+}
+function tabsHTML(){
+  return '<nav class="tabs" aria-label="Main">' +
+    '<button type="button" class="tab" data-act="tabatt" aria-current="' + (ui.tab === 'att' ? 'page' : 'false') + '">' + ico('att', 26, 2.2) + '<span>Attendance</span></button>' +
+    '<button type="button" class="tab" data-act="tabwk" aria-current="' + (ui.tab === 'wk' ? 'page' : 'false') + '">' + ico('gym', 26, 2.2) + '<span>Workouts</span></button>' +
+    '</nav>';
+}
+function bannerHTML(){
+  if (ui.banner === 'sent') {
+    return '<div class="banner ok" role="status">' + ico('check', 20, 3) + 'Attendance sent. Thank you!</div>' +
+      (Transport.preview ? '<p class="prev">Preview: to review it, open Setup, then Trainer App, in your attendance app.</p>' : '');
+  }
+  if (!isOnline()) return '<div class="banner wait" role="status">' + ico('off', 22, 2.4) + '<span>No signal. Everything still works.</span></div>';
+  return '';
+}
+function dateBox(ds, tone){
+  var d = parseDS(ds), wd = d.toLocaleDateString('en-US', {weekday: 'short'}).toUpperCase();
+  return '<span class="datebox ' + tone + '"><span class="dw">' + wd + '</span><span class="dn">' + d.getDate() + '</span></span>';
+}
+function waitingLine(o){
+  var st = data.sent[o.key] || {};
+  return '<div class="wline">' + ico('clock', 20) + '<span>Waiting to send · ' + st.present + ' of ' + st.total + ' present</span></div>' +
+    '<p class="wnote">Saved on this phone. Sends when online.</p>';
+}
+function todayCard(o){
+  var st = data.sent[o.key], chip = ordinalSat(o.ds);
+  var head = '<div class="rowwrap"><h2>' + esc(o.name) + '</h2>' + (chip ? '<span class="tag">' + chip + '</span>' : '') + '</div>';
+  if (st && st.pending) return '<div class="card waiting">' + head + waitingLine(o) + '</div>';
+  return '<div class="card">' + head + '<p class="sub">' + plural(o.names.length, 'person', 'people') + ' on the roster</p>' +
+    '<button type="button" class="btn-fill" data-act="open" data-key="' + esc(o.key) + '">Take Attendance</button></div>';
+}
+function pastTile(o){
+  var st = data.sent[o.key];
+  if (st && st.pending) {
+    return '<div class="tile waiting">' + dateBox(o.ds, 'db-amber') + '<span class="tcol"><span class="tname">' + esc(o.name) + '</span><span class="tneed">Waiting to send · ' + st.present + ' of ' + st.total + ' present</span></span></div>';
+  }
+  return '<button type="button" class="tile" data-act="open" data-key="' + esc(o.key) + '">' + dateBox(o.ds, 'db-amber') +
+    '<span class="tcol"><span class="tname">' + esc(o.name) + '</span><span class="tneed">Attendance needed</span></span>' + ico('chev', 22, 2.6, '#6b6b6b') + '</button>';
+}
+function comingTile(o){
+  var chip = ordinalSat(o.ds);
+  return '<div class="tile plain">' + dateBox(o.ds, chip ? 'db-sat' : 'db-plain') +
+    '<span class="tcol"><span class="tname">' + esc(o.name) + '</span><span class="tsub">' + (chip ? chip + ' · ' : '') + o.names.length + ' on the roster</span></span></div>';
+}
+function previewNote(){
+  var note = 'Preview. Everything stays on this device.';
+  var t = Date.parse(snap.generatedAt);
+  if (!isNaN(t) && Date.now() - t > 12 * 3600 * 1000) {
+    var when = new Date(t).toLocaleString('en-US', {month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit'});
+    note += ' Schedule loaded ' + when + '. To refresh it, open this from your attendance app.';
+  }
+  return note;
+}
+function homeHTML(){
+  var g = groups(), t = today();
+  var first = norm(snap.trainer.name).split(' ')[0] || 'there';
+  var h = headerHTML('home') + '<div class="scroll" data-scroll>';
+  h += '<h1>Hi, ' + esc(first) + '</h1>';
+  if (Transport.preview && ui.banner !== 'sent') h += '<p class="prev">' + esc(previewNote()) + '</p>';
+  h += bannerHTML();
+  h += '<div class="label">Today · ' + esc(longDate(t)) + '</div>';
+  if (g.today.length) g.today.forEach(function(o){ h += todayCard(o); });
+  else h += '<p class="none">No sessions today.</p>';
+  if (g.past.length) {
+    h += '<div class="label">Needs attendance</div><div class="stack">';
+    g.past.forEach(function(o){ h += pastTile(o); });
+    h += '</div>';
+  }
+  if (g.coming.length) {
+    h += '<div class="label">Coming up</div><div class="stack">';
+    g.coming.forEach(function(o){ h += comingTile(o); });
+    h += '</div>';
+  }
+  if (!snap.sessions.length) h += '<p class="none">No sessions are set up for you yet.</p>';
+  h += '<p class="ver">DSI Trainer v' + TRAINER_VERSION + '</p>';
+  return h + '</div>' + tabsHTML();
+}
+function attendanceHTML(){
+  var o = findOcc(ui.key);
+  if (!o) { ui.screen = 'home'; return homeHTML(); }
+  var d = draftFor(o.key), n = o.names.length, extra = d.added.length, rosterPresent = 0;
+  o.names.forEach(function(nm){ if (d.present[nm]) rosterPresent++; });
+  var presentCount = rosterPresent + extra, away = n - rosterPresent, total = n + extra;
+  var pct = total ? Math.round(presentCount / total * 100) : 0, chip = ordinalSat(o.ds);
+  var h = headerHTML('attendance') + '<div class="att">';
+  h += '<div class="att-head"><div class="eyebrow">Attendance</div><h1>' + esc(o.name) + '</h1><p>' + esc(longDate(o.ds)) + (chip ? ' · ' + chip : '') + '</p></div>';
+  if (!isOnline()) h += '<div class="strip">No signal. This will send when you are back online.</div>';
+  h += '<div class="counter"><div class="cnt"><span class="n">' + presentCount + '</span><span class="w">present</span><span class="r">' + away + ' not marked</span></div>' +
+       '<div class="bar" aria-hidden="true"><i style="width:' + pct + '%"></i></div></div>';
+  h += '<div class="acts"><button type="button" class="all" data-act="all">Mark all present</button><button type="button" class="clr" data-act="clear">Clear</button></div>';
+  h += '<div class="list" data-scroll>';
+  if (!ui.adding) {
+    h += '<div class="addwrap"><button type="button" class="addbtn" data-act="openadd">' + ico('plus', 22, 2.8) + (extra ? 'Add another new athlete' : 'Add a new athlete') + '</button></div>';
+  } else {
+    var can = norm(ui.draft).length > 0;
+    h += '<div class="addbox"><label for="newname">Name of the new athlete</label>' +
+      '<input id="newname" type="text" value="' + esc(ui.draft) + '" placeholder="First and last name" autocomplete="off" autocapitalize="words" enterkeyhint="done">' +
+      '<div class="addrow"><button type="button" class="go" id="addgo" data-act="addnew"' + (can ? '' : ' disabled') + '>Add as present</button>' +
+      '<button type="button" class="no" data-act="closeadd">' + (extra ? 'Done' : 'Cancel') + '</button></div></div>';
+  }
+  d.added.forEach(function(nm, i){
+    h += '<div class="row here newrow"><span class="nm"><span>' + esc(nm) + '</span><span class="newtag">New</span></span><span class="rt"><span class="pill-here">' + ico('check', 16, 3.2) + 'Present</span>' +
+      '<button type="button" class="x" aria-label="Remove ' + esc(nm) + '" data-act="rmnew" data-i="' + i + '">' + ico('x', 20) + '</button></span></div>';
+  });
+  o.names.forEach(function(nm, i){
+    if (d.present[nm]) h += '<button type="button" class="row here" aria-pressed="true" data-act="tog" data-i="' + i + '"><span>' + esc(nm) + '</span><span class="pill-here">' + ico('check', 16, 3.2) + 'Present</span></button>';
+    else h += '<button type="button" class="row" aria-pressed="false" data-act="tog" data-i="' + i + '"><span>' + esc(nm) + '</span><span class="pill-tap">Tap for present</span></button>';
+  });
+  h += '</div><div class="sendbar"><button type="button" class="btn-fill" data-act="confirm">Send attendance · ' + presentCount + ' present</button></div></div>';
+  if (ui.confirm) {
+    h += '<div class="ov"><div class="sheet" role="dialog" aria-modal="true" aria-label="Send attendance"><div class="grab" aria-hidden="true"></div>' +
+      '<h2>Send attendance?</h2><p class="sub2">' + esc(o.name) + ' · ' + esc(longDate(o.ds)) + '</p>' +
+      '<div class="tiles"><div class="t1"><div class="big">' + presentCount + '</div><div>present</div></div><div class="t2"><div class="big">' + away + '</div><div>absent</div></div></div>';
+    if (presentCount === 0) h += '<p class="newline">No one is marked present.</p>';
+    if (extra) h += '<p class="newline">' + (extra === 1 ? 'New athlete: ' : 'New athletes: ') + esc(d.added.join(', ')) + '. DSI will add them to the roster.</p>';
+    h += '<p class="note">Anyone you did not tap is sent as absent.</p>' +
+      '<button type="button" class="go" data-act="send">Send</button><button type="button" class="keep" data-act="keep">Keep editing</button></div></div>';
+  }
+  return h;
+}
+function inline(t){ return esc(t).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>'); }
+function leadText(it){
+  if (typeof it === 'string') return inline(it);
+  if (!it || typeof it !== 'object') return '';
+  var t = it.text ? inline(it.text) : '';
+  return it.lead ? '<b>' + esc(it.lead) + ':</b>' + (t ? ' ' + t : '') : t;
+}
+function arr(a){ return Array.isArray(a) ? a : []; }
+function sectionHTML(sec){
+  if (!sec || typeof sec !== 'object') return '';
+  var h = '', items = arr(sec.items).filter(function(it){ return leadText(it) !== ''; });   // blank or broken entries are skipped
+  if (sec.kind === 'notes') {
+    if (!items.length) return '';
+    h += '<div class="tipbox">' + (sec.heading ? '<div class="label">' + esc(sec.heading) + '</div>' : '');
+    items.forEach(function(it){ h += '<p>' + leadText(it) + '</p>'; });
+    return h + '</div>';
+  }
+  if (sec.heading) h += '<div class="label">' + esc(sec.heading) + '</div>';
+  if (sec.intro) h += '<p class="p">' + inline(sec.intro) + '</p>';
+  if (sec.kind === 'text') {
+    String(sec.text || '').split(/\n\s*\n/).forEach(function(par){ if (par.trim()) h += '<p class="p">' + inline(par) + '</p>'; });
+  } else if (sec.kind === 'bullets') {
+    if (items.length) h += '<ul class="bul">' + items.map(function(it){ return '<li>' + leadText(it) + '</li>'; }).join('') + '</ul>';
+  } else if (sec.kind === 'steps') {
+    if (items.length) h += '<div class="steps">' + items.map(function(it, i){
+      var o = typeof it === 'string' ? {text: it} : it;
+      return '<div class="step' + (o.lead ? '' : ' short') + '"><span class="n">' + (i + 1) + '</span><span class="s">' + leadText(o) + '</span>' +
+        (o.amount ? '<span class="amt">' + esc(o.amount) + '</span>' : '') + '</div>';
+    }).join('') + '</div>';
+  } else if (sec.kind === 'rows') {
+    var rows = arr(sec.rows).filter(function(r){ return r && typeof r === 'object' && (r.title || r.detail || r.note || arr(r.lines).length); });
+    if (rows.length) h += '<div class="rows">' + rows.map(function(r){
+      var x = '<div class="rw">' + (r.title ? '<div class="rt">' + esc(r.title) + '</div>' : '');
+      if (r.detail) x += '<div class="rd">' + inline(r.detail) + '</div>';
+      arr(r.lines).forEach(function(l){
+        if (!l || typeof l !== 'object' || (!l.label && !l.text)) return;
+        x += '<div class="rd">' + (l.label ? '<b>' + esc(l.label) + ':</b> ' : '') + inline(l.text || '') + '</div>';
+      });
+      if (r.note) x += '<div class="rn">' + inline(r.note) + '</div>';
+      return x + '</div>';
+    }).join('') + '</div>';
+  }
+  if (sec.after) h += '<p class="p after">' + inline(sec.after) + '</p>';
+  return h;
+}
+function workoutsHTML(){
+  var h = headerHTML('home') + '<div class="scroll" data-scroll><h1>Workouts</h1>';
+  if (lib === null) h += '<p class="empty">Workouts are not on this phone yet. Open this app once with a signal and they will be saved here.</p>';
+  else {
+    h += '<p class="lead">Saved on this phone. Works without signal.</p>';
+    if (!lib.length) h += '<p class="empty">No workouts here yet. Your coach will add them.</p>';
+    else {
+      h += '<div class="wlist">';
+      lib.forEach(function(w){
+        h += '<button type="button" class="wcard" data-act="wopen" data-id="' + esc(w.id) + '"><span class="c"><span class="t">' + esc(w.title) + '</span>' +
+          (w.type ? '<span class="m"><span class="tag">' + esc(w.type) + '</span></span>' : '') +
+          (w.summary ? '<span class="sum">' + esc(w.summary) + '</span>' : '') + '</span>' + ico('chev', 22, 2.6, '#6b6b6b') + '</button>';
+      });
+      h += '</div>';
+    }
+  }
+  return h + '</div>' + tabsHTML();
+}
+function workoutHTML(){
+  var w = null;
+  (lib || []).forEach(function(x){ if (x.id === ui.wid) w = x; });
+  if (!w) { ui.screen = 'workouts'; return workoutsHTML(); }
+  var h = headerHTML('workout') + '<div class="scroll wk" data-scroll><h1>' + esc(w.title) + '</h1>';
+  if (w.type) h += '<div class="meta"><span class="tag">' + esc(w.type) + '</span></div>';
+  if (w.summary) h += '<p class="lede">' + inline(w.summary) + '</p>';
+  arr(w.sections).forEach(function(sec){ h += sectionHTML(sec); });
+  return h + '</div>';
+}
+function noDataHTML(){
+  return headerHTML('home') + '<div class="scroll"><h1>DSI Attendance</h1>' +
+    '<p class="msg">Nothing to show yet.</p>' +
+    '<p class="msg">' + (Transport ? 'Open the trainer app again from the Trainer App section of your attendance app.' : 'Open this from the Trainer App section of your attendance app.') + '</p>' +
+    '<p class="msg"><a href="../attendance/">Go to the attendance app</a></p></div>';
+}
+
+function render(){
+  var sc = app.querySelector('[data-scroll]'), top = sc ? sc.scrollTop : 0;
+  var sig = ui.screen + '|' + ui.tab + '|' + ui.adding;
+  var html;
+  if (!Transport || !snap) html = noDataHTML();
+  else if (ui.screen === 'attendance') html = attendanceHTML();
+  else if (ui.screen === 'workouts') html = workoutsHTML();
+  else if (ui.screen === 'workout') html = workoutHTML();
+  else html = homeHTML();
+  app.innerHTML = html;
+  var sc2 = app.querySelector('[data-scroll]');
+  if (sc2 && ui.drawn.split('|').slice(0, 2).join('|') === sig.split('|').slice(0, 2).join('|')) sc2.scrollTop = top;
+  ui.drawn = sig;
+  if (ui.focusNew) {
+    ui.focusNew = false;
+    var inp = document.getElementById('newname');
+    if (inp) { inp.focus(); try { inp.setSelectionRange(inp.value.length, inp.value.length); } catch (e) {} }
+  }
+}
+
+/* ───────── moving between screens (so the phone's Back button works) ───────── */
+function go(screen, extra){
+  Object.assign(ui, extra || {});
+  ui.screen = screen;
+  var depth = (screen === 'attendance' || screen === 'workout') ? 1 : 0;
+  if (depth > ui.depth) history.pushState({s: screen, d: depth}, '');
+  else history.replaceState({s: screen, d: depth}, '');
+  ui.depth = depth;
+  render();
+}
+function goBack(){ if (ui.depth > 0) history.back(); else go(ui.tab === 'wk' ? 'workouts' : 'home', {confirm: false}); }
+window.addEventListener('popstate', function(e){
+  var st = e.state || {s: 'home', d: 0};
+  ui.depth = st.d || 0;
+  ui.confirm = false;
+  ui.adding = false;
+  ui.screen = st.s === 'confirm' ? 'attendance' : st.s;
+  if (ui.screen === 'home') ui.tab = 'att';
+  if (ui.screen === 'workouts') ui.tab = 'wk';
+  render();
+});
+
+/* ───────── sending ───────── */
+var flushing = false;
+function flush(){
+  if (flushing || !data.outbox.length || !isOnline() || !Transport) return;
+  flushing = true;
+  var item = data.outbox[0];
+  Transport.submit(item).then(function(){
+    data.outbox.shift();
+    var k = item.sk + '|' + item.ds;
+    if (data.sent[k]) data.sent[k].pending = false;
+    if (ui.banner === 'sending') ui.banner = 'sent';
+    save(); flushing = false; render(); flush();
+  }, function(){
+    flushing = false;
+    if (ui.banner === 'sending') ui.banner = null;
+    render();
+  });
+}
+function sendNow(){
+  var o = findOcc(ui.key); if (!o) return;
+  if (data.sent[o.key]) return;                          // already sent or waiting: never send twice
+  var d = draftFor(o.key), presentNames = [], absentNames = [];
+  o.names.forEach(function(nm){ (d.present[nm] ? presentNames : absentNames).push(nm); });
+  var presentCount = presentNames.length + d.added.length;
+  var sub = {id: uid(), v: 1, trainer: {id: snap.trainer.id, name: snap.trainer.name}, sk: o.sk, sname: o.name, ds: o.ds,
+             present: presentNames, absent: absentNames, added: d.added.slice(), at: new Date().toISOString()};
+  data.outbox.push(sub);
+  data.sent[o.key] = {at: sub.at, present: presentCount, total: o.names.length + d.added.length, pending: true};
+  delete data.drafts[o.key];
+  save();
+  var unwind = ui.depth;
+  ui.confirm = false; ui.adding = false; ui.screen = 'home'; ui.tab = 'att'; ui.depth = 0; ui.banner = 'sending';
+  if (unwind > 0) history.go(-unwind); else history.replaceState({s: 'home', d: 0}, '');
+  render();
+  flush();
+}
+
+/* ───────── taps ───────── */
+var ACT = {
+  open: function(el){ go('attendance', {key: el.getAttribute('data-key'), adding: false, draft: '', confirm: false, banner: null}); },
+  back: function(){ goBack(); },
+  tog: function(el){
+    var o = findOcc(ui.key); if (!o) return;
+    var nm = o.names[+el.getAttribute('data-i')]; if (nm == null) return;
+    var d = draftFor(o.key); if (d.present[nm]) delete d.present[nm]; else d.present[nm] = true;
+    save(); render();
+  },
+  all: function(){ var o = findOcc(ui.key); if (!o) return; var d = draftFor(o.key); o.names.forEach(function(nm){ d.present[nm] = true; }); save(); render(); },
+  clear: function(){ var o = findOcc(ui.key); if (!o) return; draftFor(o.key).present = {}; save(); render(); },
+  openadd: function(){ ui.adding = true; ui.draft = ''; ui.focusNew = true; render(); },
+  closeadd: function(){ ui.adding = false; ui.draft = ''; render(); },
+  addnew: function(){
+    var o = findOcc(ui.key); if (!o) return;
+    var name = norm(ui.draft); if (!name) return;
+    var d = draftFor(o.key), lower = name.toLowerCase(), onRoster = null;
+    o.names.forEach(function(nm){ if (norm(nm).toLowerCase() === lower) onRoster = nm; });
+    if (onRoster) d.present[onRoster] = true;                                           // already on the roster: just mark them present
+    else if (!d.added.some(function(a){ return a.toLowerCase() === lower; })) d.added.push(name);   // new name (a repeat is ignored)
+    ui.draft = ''; ui.focusNew = true; save(); render();
+  },
+  rmnew: function(el){ var o = findOcc(ui.key); if (!o) return; draftFor(o.key).added.splice(+el.getAttribute('data-i'), 1); save(); render(); },
+  confirm: function(){ ui.confirm = true; ui.depth = 2; history.pushState({s: 'confirm', d: 2}, ''); render(); },
+  keep: function(){ if (ui.depth === 2) history.back(); else { ui.confirm = false; render(); } },
+  send: function(){ sendNow(); },
+  tabatt: function(){ ui.tab = 'att'; ui.banner = null; go('home'); },
+  tabwk: function(){ ui.tab = 'wk'; ui.banner = null; go('workouts'); },
+  wopen: function(el){ go('workout', {wid: el.getAttribute('data-id')}); }
+};
+app.addEventListener('click', function(e){
+  var el = e.target.closest ? e.target.closest('[data-act]') : null;
+  if (!el || el.disabled) return;
+  var fn = ACT[el.getAttribute('data-act')];
+  if (fn) fn(el);
+});
+app.addEventListener('input', function(e){
+  if (e.target && e.target.id === 'newname') {
+    ui.draft = e.target.value;
+    var go = document.getElementById('addgo');
+    if (go) go.disabled = norm(ui.draft).length === 0;      // no redraw while typing, so the keyboard stays open
+  }
+});
+app.addEventListener('keydown', function(e){
+  if (e.target && e.target.id === 'newname' && e.key === 'Enter') { e.preventDefault(); ACT.addnew(); }
+});
+
+/* ───────── start ───────── */
+if (Transport) {
+  load(); loadSnap(); loadLibraryCache(); fetchLibrary();
+  if (snap && qs.get('preview')) { try { localStorage.setItem(LAST_KEY, previewId); } catch (e) {} }
+}
+history.replaceState({s: 'home', d: 0}, '');
+render();
+flush();
+setInterval(flush, 30000);
+window.addEventListener('online', function(){ render(); flush(); fetchLibrary(); });
+window.addEventListener('offline', function(){ render(); });
+document.addEventListener('visibilitychange', function(){
+  if (document.visibilityState === 'visible' && Transport) { loadSnap(); render(); flush(); fetchLibrary(); }
+});
+window.addEventListener('storage', function(e){
+  if (Transport && e.key === SNAP_KEY + previewId) { loadSnap(); render(); }
+});
+// Lets the app open with no signal (see sw.js). If this fails for any reason, the app still works online.
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', function(){ navigator.serviceWorker.register('sw.js').catch(function(){}); });
+}
+})();
+</script>
+</body>
+</html>

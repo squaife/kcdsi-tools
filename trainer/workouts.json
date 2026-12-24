@@ -1,0 +1,380 @@
+{
+  "version": 1,
+  "workouts": [
+    {
+      "id": "strength-circuit",
+      "title": "Strength Circuit",
+      "type": "Circuit",
+      "summary": "The group completes four exercises together. Athletes do all 4 rounds of one exercise before moving on to the next.",
+      "sections": [
+        {
+          "heading": "Format",
+          "kind": "rows",
+          "rows": [
+            {
+              "title": "Squats",
+              "detail": "60 sec work · 30 sec rest · 4 rounds"
+            },
+            {
+              "title": "Glute Bridges",
+              "detail": "60 sec hold · 30 sec rest · 4 rounds"
+            },
+            {
+              "title": "Push-Ups",
+              "detail": "45 sec work · 30 sec rest · 4 rounds"
+            },
+            {
+              "title": "Planks",
+              "detail": "45 sec hold · 30 sec rest · 4 rounds"
+            }
+          ]
+        },
+        {
+          "heading": "Equipment",
+          "kind": "bullets",
+          "items": [
+            "Blue squat balls",
+            "Folding chairs (one per self-advocate)",
+            "Kettlebells (optional, for squats)"
+          ]
+        },
+        {
+          "heading": "Exercises",
+          "kind": "steps",
+          "items": [
+            {
+              "lead": "Squats",
+              "text": "Set out a blue squat ball or a folding chair for each self-advocate. Athletes stand up and sit down. Kettlebells may be held during the squats."
+            },
+            {
+              "lead": "Glute Bridges",
+              "text": "Athletes lie on their backs with knees bent and lift their hips off the ground, then hold."
+            },
+            {
+              "lead": "Push-Ups",
+              "text": "Athletes start on their knees, lower themselves until their stomach is on the floor, then push back up to their knees."
+            },
+            {
+              "lead": "Planks",
+              "text": "Athletes start on their hands and knees. When the timer starts, they come up into a plank position and hold."
+            }
+          ]
+        },
+        {
+          "heading": "Notes",
+          "kind": "notes",
+          "items": [
+            {
+              "lead": "Push-ups vs. floor presses",
+              "text": "This template normally uses dumbbell floor presses in place of push-ups. Push-ups are used here so the coach doesn't need to choose weights for each athlete. If athletes mention this isn't how it's usually done, let them know Scott decided to try something different."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "strength-stations",
+      "title": "Strength Stations",
+      "type": "Stations",
+      "summary": "Self-advocates rotate through a set of strength stations. The setup can be adapted to group size and equipment.",
+      "sections": [
+        {
+          "heading": "Format",
+          "kind": "bullets",
+          "items": [
+            {
+              "lead": "Interval",
+              "text": "40 sec on / 20 sec off"
+            },
+            {
+              "lead": "Option",
+              "text": "depending on the group and how quickly they transition, athletes can do 2 sets at each station before rotating"
+            },
+            {
+              "lead": "Breaks",
+              "text": "drink/rest break after every 2 rounds, or after each round if needed"
+            }
+          ]
+        },
+        {
+          "heading": "Setup Options",
+          "kind": "rows",
+          "rows": [
+            {
+              "title": "1. Large circuit",
+              "detail": "Enough stations for 1 athlete per station; athletes rotate individually",
+              "note": "Example: 10 athletes = 10 stations"
+            },
+            {
+              "title": "2. Parallel circuits",
+              "detail": "Athletes are grouped and cycle through identical stations set up side by side",
+              "note": "Example: 12 athletes = 3 identical circuits of 4 stations, 4 athletes per group"
+            },
+            {
+              "title": "3. Partner circuit",
+              "detail": "Like Option 1, but partners rotate together with equipment for 2 at each station",
+              "note": "Example: 10 athletes = 5 stations"
+            }
+          ]
+        },
+        {
+          "heading": "Equipment and Station Ideas",
+          "kind": "bullets",
+          "items": [
+            "Battle ropes",
+            "Kettlebell carries",
+            "Yoga mat for planks",
+            "Squat ball for squats (bodyweight or with dumbbells)",
+            "Slam ball for slams",
+            "Heavy punching bag (lift up and flip over, back and forth)",
+            "Single-arm dumbbell clean and jerk",
+            "Seated/standing dumbbell overhead press",
+            "Exercise bikes",
+            "Agility ladder",
+            "Agility hurdles"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "body-weight-circuit",
+      "title": "Body Weight Circuit",
+      "type": "Circuit",
+      "summary": "A no-equipment circuit of 10 bodyweight exercises.",
+      "sections": [
+        {
+          "heading": "Format",
+          "kind": "bullets",
+          "items": [
+            "Cycle through the exercises in order for as many rounds as time allows."
+          ]
+        },
+        {
+          "heading": "Equipment",
+          "kind": "bullets",
+          "items": [
+            "None"
+          ]
+        },
+        {
+          "heading": "Exercises",
+          "kind": "steps",
+          "items": [
+            {
+              "text": "Air Squats",
+              "amount": "30 sec"
+            },
+            {
+              "text": "Marching or Running in Place",
+              "amount": "30 sec"
+            },
+            {
+              "text": "Jumping Jacks",
+              "amount": "12 reps"
+            },
+            {
+              "text": "Glute Bridge",
+              "amount": "30 sec"
+            },
+            {
+              "text": "Push-Ups",
+              "amount": "30 sec"
+            },
+            {
+              "text": "Side Leg Raises",
+              "amount": "30 sec each side"
+            },
+            {
+              "text": "Planks",
+              "amount": "30 sec"
+            },
+            {
+              "text": "Dead Bug Static Hold (no movement of arms or legs)",
+              "amount": "30 sec"
+            },
+            {
+              "text": "Side Lunges",
+              "amount": "30 sec each side"
+            },
+            {
+              "text": "Donkey Kicks",
+              "amount": "30 sec each side"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "team-relay",
+      "title": "Team Relay",
+      "type": "Relay",
+      "summary": "Teams of 2–3 take turns going down and back across the gym, one teammate at a time. Each round introduces a new way to travel.",
+      "sections": [
+        {
+          "heading": "Format",
+          "kind": "bullets",
+          "items": [
+            {
+              "lead": "Rounds",
+              "text": "2 minutes each"
+            },
+            {
+              "lead": "Rest",
+              "text": "about 45 sec between rounds"
+            },
+            {
+              "lead": "Relay rule",
+              "text": "when one teammate returns, the next in line goes"
+            }
+          ]
+        },
+        {
+          "heading": "Equipment",
+          "kind": "bullets",
+          "items": [
+            "Cones: one start cone per team (side by side at one end of the gym) and one turnaround cone per team at the other end",
+            "Dumbbells or kettlebells",
+            "Short hurdles and/or balance beam",
+            "Slam balls (one per team)"
+          ]
+        },
+        {
+          "heading": "Carry levels",
+          "kind": "rows",
+          "rows": [
+            {
+              "title": "Level 1",
+              "detail": "Weights at sides"
+            },
+            {
+              "title": "Level 2",
+              "detail": "Weights at shoulders"
+            },
+            {
+              "title": "Level 3",
+              "detail": "Weights overhead"
+            }
+          ],
+          "after": "Encourage athletes to carry at a level that's challenging but doable for them."
+        },
+        {
+          "heading": "Sequence",
+          "kind": "steps",
+          "items": [
+            {
+              "lead": "Run/jog",
+              "text": "down and back for 2 minutes, then rest about 45 seconds."
+            },
+            {
+              "lead": "Weight carries",
+              "text": "athletes carry dumbbells or kettlebells down and back at their chosen level. Do several 2-minute rounds."
+            },
+            {
+              "lead": "Carries with obstacles",
+              "text": "add a few rows of short hurdles to step over and/or a balance beam to walk across while carrying the weights."
+            },
+            {
+              "lead": "Obstacles without weights",
+              "text": "athletes move quickly over the hurdles and/or balance beam with no weights."
+            },
+            {
+              "lead": "Carry + slams",
+              "text": "athletes carry the weights to the far end, set them down, slam the waiting slam ball X times, then pick the weights back up and carry them back."
+            },
+            {
+              "lead": "Finish",
+              "text": "run, jog or walk quickly down and back."
+            }
+          ]
+        },
+        {
+          "heading": "Notes",
+          "kind": "notes",
+          "items": [
+            {
+              "lead": "Handoffs",
+              "text": "remind athletes to set the weights down in front of their partner when they return, rather than handing them over, to avoid dropping them on someone's foot."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "partner-station-switch",
+      "title": "Partner Station Switch",
+      "type": "Partners",
+      "summary": "Partners stand facing each other at two different exercises and switch at the end of each work interval.",
+      "sections": [
+        {
+          "heading": "Format",
+          "kind": "bullets",
+          "items": [
+            {
+              "lead": "Interval",
+              "text": "40 sec on / 20 sec off; partners switch exercises during the 20 sec"
+            },
+            {
+              "lead": "Block",
+              "text": "8 total rounds (4 rounds at each exercise per athlete), followed by a rest break"
+            }
+          ]
+        },
+        {
+          "heading": "Equipment",
+          "kind": "bullets",
+          "items": [
+            "Squat balls",
+            "Dumbbells",
+            "Medicine balls"
+          ]
+        },
+        {
+          "heading": "Blocks",
+          "kind": "rows",
+          "rows": [
+            {
+              "title": "Block 1",
+              "lines": [
+                {
+                  "label": "Station A",
+                  "text": "Dumbbell squats on the squat ball"
+                },
+                {
+                  "label": "Station B",
+                  "text": "Med ball slams"
+                }
+              ]
+            },
+            {
+              "title": "Block 2",
+              "lines": [
+                {
+                  "label": "Station A",
+                  "text": "Seated dumbbell overhead press on the squat ball"
+                },
+                {
+                  "label": "Station B",
+                  "text": "Med ball thrusters (pick the ball up, lift it overhead, tap it on the floor, then raise it again)"
+                }
+              ]
+            },
+            {
+              "title": "Block 3",
+              "lines": [
+                {
+                  "label": "Station A",
+                  "text": "One more set of exercise changes, **or** athletes choose their favorite: squats or overhead presses"
+                },
+                {
+                  "label": "Station B",
+                  "text": "(same) slams or thrusters"
+                }
+              ]
+            }
+          ],
+          "after": "Take a rest break after each block of 8 rounds."
+        }
+      ]
+    }
+  ]
+}
